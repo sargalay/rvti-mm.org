@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rvti-mm.org/sitemap.xml
+Sitemap: https://www.rvti-mm.org/sitemap.xml

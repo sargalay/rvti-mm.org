@@ -4,7 +4,7 @@ import json, re, html, os, struct
 from datetime import date
 from functools import lru_cache
 
-SITE = "https://rvti-mm.org"
+SITE = "https://www.rvti-mm.org"
 TODAY = date.today().isoformat()
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
