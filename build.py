@@ -198,7 +198,7 @@ def page(file, title, desc, body, ld=(), cur=None, noindex=False):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{'<base href="/">' if file == "404.html" else ""}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
@@ -343,7 +343,7 @@ home = f"""<section class="hero" aria-labelledby="hero-title">
 </section>
 {partner_band()}"""
 page("index.html", "RVTI – Renaissance Visionary Thriving Initiative | Myanmar NGO",
-     "RVTI is a local non-profit founded in Sittway in 2009, supporting education, public health and community-led resource governance in Rakhine, Ayeyarwady and Tanintharyi.",
+     "RVTI is a local non-profit founded in Sittway in 2009, supporting education, health and resource governance in Rakhine, Ayeyarwady and Tanintharyi, Myanmar.",
      home, ld=[{"@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": site["name"],
                 "alternateName": site["shortName"], "publisher": {"@id": ORG_ID}, "inLanguage": "en"}], cur=None)
 
@@ -386,7 +386,7 @@ progs = f"""{page_head('Programs', 'programs.html', 'Our programs', meta['descri
 </div></section>
 {partner_band()}"""
 page("programs.html", "Programs – Education, Healthcare and Resource Governance | RVTI",
-     "RVTI programs in Myanmar: free English and learning support for rural schools, community health and hygiene, and sustainable coastal resource governance and livelihoods.",
+     "RVTI programs in Myanmar: free English and learning support for rural schools, community health and hygiene, and coastal resource governance and livelihoods.",
      progs, ld=[crumbs_ld("Programs", "programs.html"),
                 {"@type": "ItemList", "name": "RVTI focus areas", "itemListElement": [
                     {"@type": "ListItem", "position": i + 1, "name": f["title"], "url": f"{SITE}/programs.html#{f['id']}"} for i, f in enumerate(fa)]}],
@@ -413,7 +413,7 @@ acts = f"""{page_head('Activities', 'activities.html', 'Activities', 'Photos fro
 </div></section>
 {partner_band()}"""
 page("activities.html", "Activities and Photos – Youth Talks, Community Work | RVTI",
-     "See RVTI in action: opportunity talks with youth, coordination with government agencies, support for community children in Rakhine and learning exchanges in Sweden and Cambodia.",
+     "RVTI in action: youth opportunity talks, work with government agencies, support for children in Rakhine, and learning exchanges in Sweden and Cambodia.",
      acts, ld=[crumbs_ld("Activities", "activities.html"),
                {"@type": "ImageGallery", "name": "RVTI activities", "url": f"{SITE}/activities.html",
                 "image": [f"{SITE}/{rel(p)}" for a in activities for p in a["images"]]}], cur="activities.html")
@@ -478,14 +478,14 @@ gov = f"""{page_head('Governance', 'governance.html', 'Governance', 'How RVTI is
 <section class="section"><div class="wrap"><div class="prose">{body}</div></div></section>
 {partner_band()}"""
 page("governance.html", "Governance and Financial Management | RVTI Myanmar",
-     "RVTI's organizational structure, board and staff responsibilities, and financial controls: three-signature withdrawals, approved budgets and M&E reporting.",
+     "RVTI's structure, board and staff roles, and financial controls: three-signature withdrawals, approved budgets and M&E reporting.",
      gov, ld=[crumbs_ld("Governance", "governance.html")], cur="governance.html")
 
 # ================= POLICIES =================
 meta, body, heads = page_md("policy-statement")
 toc = '<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in heads) + "</ol></nav>"
 page("policies.html", "Policy Statement – Safeguarding, Finance and Procurement | RVTI",
-     "RVTI's policy statement: safeguarding, conflict of interest, procurement, financial, diversity and inclusion, community engagement and sustainability policies.",
+     "RVTI's policy statement: safeguarding, conflict of interest, procurement, finance, diversity and inclusion, community engagement and sustainability.",
      f"""{page_head('Policies', 'policies.html', 'Policy statement', meta['description'])}
 <section class="section"><div class="wrap with-toc">{toc}<div class="prose">{body}</div></div></section>
 {partner_band()}""", ld=[crumbs_ld("Policies", "policies.html")], cur="policies.html")
