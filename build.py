@@ -41,6 +41,10 @@ def tel(n):
     d = re.sub(r"\D", "", n)
     return "+95" + d[1:] if d.startswith("0") else "+95" + d
 
+def phone(n):
+    """Display form: '09448041603' -> '+95 9448041603', '043 21992' -> '+95 43 21992'."""
+    return "+95 " + (n[1:] if n.startswith("0") else n)
+
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 # ---------- tiny markdown (covers our content files) ----------
@@ -113,7 +117,7 @@ def org_ld():
         "foundingDate": str(site["founded"]["year"]),
         "foundingLocation": {"@type": "Place", "name": site["founded"]["place"] + ", Myanmar"},
         "email": contact["email"], "telephone": tel(main_office["phone"]),
-        "nonprofitStatus": "Nonprofit", "knowsAbout": site["sectors"],
+        "nonprofitStatus": "Nonprofit", "knowsAbout": site["sectors"], "sameAs": [contact["facebook"]],
         "address": {"@type": "PostalAddress", "streetAddress": "20-A Yamuna Main Road, Patheinmyae Ward",
                     "addressLocality": "Dawbon Township", "addressRegion": "Yangon", "addressCountry": "MM"},
         "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in
@@ -160,13 +164,13 @@ def partner_band():
     </div>
     <div class="partner-links">
       <a class="btn btn-primary" href="mailto:{contact['email']}">Email {contact['email']}</a>
-      <a href="tel:{tel(fp['phone'])}">Call {fp['name']}, {fp['phone']}</a>
+      <a href="tel:{tel(fp['phone'])}">Call {fp['name']}, {phone(fp['phone'])}</a>
     </div>
   </div>
 </section>"""
 
 def footer():
-    offices = "".join(f"""<address><strong>{e(o['name'])}</strong><br>{e(o['address'])}<br><a href="tel:{tel(o['phone'])}">{e(o['phone'])}</a></address>""" for o in contact["offices"])
+    offices = "".join(f"""<address><strong>{e(o['name'])}</strong><br>{e(o['address'])}<br><a href="tel:{tel(o['phone'])}">{e(phone(o['phone']))}</a></address>""" for o in contact["offices"])
     links = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)
     return f"""<footer class="site-footer">
   <div class="wrap">
@@ -180,7 +184,8 @@ def footer():
       <div><h2>Explore</h2><ul>{links}</ul></div>
       <div><h2>Contact</h2><ul>
         <li><a href="mailto:{contact['email']}">{contact['email']}</a></li>
-        <li><a href="tel:{tel(main_office['phone'])}">{main_office['phone']}</a></li>
+        <li><a href="tel:{tel(main_office['phone'])}">{phone(main_office['phone'])}</a></li>
+        <li><a href="{e(contact['facebook'])}" rel="noopener me">Facebook</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
@@ -493,8 +498,8 @@ page("policies.html", "Policy Statement – Safeguarding, Finance and Procuremen
 # ================= CONTACT =================
 fp = contact["focalPerson"]
 tones = ["red", "yellow", "blue"]
-offices = "".join(f"""<div class="office tone-{tones[i]}" style="--tone: var(--{tones[i]})"><h3>{e(o['name'])}</h3><address>{e(o['address'])}</address><a href="tel:{tel(o['phone'])}">{e(o['phone'])}</a></div>""" for i, o in enumerate(contact["offices"]))
-people = "".join(f"""<li><strong>{e(c['name'])}</strong> <span>{e(c['role'])}</span><br><a href="tel:{tel(c['phone'])}">{e(c['phone'])}</a>{''.join(f' · <a href="mailto:{m}">{m}</a>' for m in c['emails'])}</li>""" for c in contact["primaryContacts"])
+offices = "".join(f"""<div class="office tone-{tones[i]}" style="--tone: var(--{tones[i]})"><h3>{e(o['name'])}</h3><address>{e(o['address'])}</address><a href="tel:{tel(o['phone'])}">{e(phone(o['phone']))}</a></div>""" for i, o in enumerate(contact["offices"]))
+people = "".join(f"""<li><strong>{e(c['name'])}</strong> <span>{e(c['role'])}</span><br><a href="tel:{tel(c['phone'])}">{e(phone(c['phone']))}</a>{''.join(f' · <a href="mailto:{m}">{m}</a>' for m in c['emails'])}</li>""" for c in contact["primaryContacts"])
 page("contact.html", "Contact RVTI – Offices in Yangon and Sittway, Myanmar",
      f"Contact the Renaissance Visionary Thriving Initiative. Email {contact['email']} or visit our offices in Yangon and Sittway, Myanmar.",
      f"""{page_head('Contact', 'contact.html', 'Contact us', 'Questions, partnerships or volunteering: write to us or call one of our offices.')}
@@ -502,7 +507,7 @@ page("contact.html", "Contact RVTI – Offices in Yangon and Sittway, Myanmar",
   <div class="focal">
     <h2>Main contact</h2>
     <p><strong>{e(fp['name'])}</strong>, {e(fp['role'])}</p>
-    <p><a href="tel:{tel(fp['phone'])}">{e(fp['phone'])}</a></p>
+    <p><a href="tel:{tel(fp['phone'])}">{e(phone(fp['phone']))}</a></p>
     <p><a href="mailto:{fp['email']}">{e(fp['email'])}</a></p>
   </div>
   <div><h2>Primary contacts</h2><ul class="contact-list">{people}</ul></div>
